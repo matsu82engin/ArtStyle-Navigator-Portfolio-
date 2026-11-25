@@ -241,7 +241,7 @@ Qiita 技術記事：[CentOS 7 の VM 環境から Docker へ移行：Rails 6 + 
 - ESLint/Prettier(コード解析ツール)
 
 ◇バックエンド
-- Ruby(3.1.3)
+- Ruby(3.3.14)
 - Ruby on Rails(6.1.7)
 - MySQL(8.0.31)
 - Rubocop (コード解析ツール)
