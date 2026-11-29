@@ -3,7 +3,9 @@ export const state = () => ({
   currentIndex: 0,
   answers: [],
   result: null,
-  tiedStyles: []
+  thumbnailUrl: null,
+  tiedStyles: [],
+  tiedImages: [] 
 })
 
 export const getters = {
@@ -38,8 +40,14 @@ export const mutations = {
   setResult(state, payload) {
     state.result = payload
   },
+  setThumbnailUrl(state, payload) {
+    state.thumbnailUrl = payload
+  },
   setTiedStyles(state, payload) {
     state.tiedStyles = payload
+  },
+  setTiedImages(state, payload) {
+    state.tiedImages = payload
   },
   // 診断リセット用
   resetQuiz(state) {
@@ -48,6 +56,8 @@ export const mutations = {
     state.answers = []
     state.result = null
     state.tiedStyles = []
+    state.thumbnailUrl = null
+    state.tiedImages = []
   }
 }
 
@@ -73,6 +83,8 @@ export const actions = {
     commit('setCurrentIndex', state.currentIndex + 1)
     commit('setResult', response.data.art_style)
     commit('setTiedStyles', response.data.tied_styles)
+    commit('setThumbnailUrl', response.data.thumbnail_url)
+    commit('setTiedImages', response.data.tied_style_images) 
   },
   // 再診断時のリセット
   resetQuiz({ commit }) {

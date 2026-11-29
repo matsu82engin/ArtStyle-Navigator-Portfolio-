@@ -1,4 +1,3 @@
-<!-- pages/diagnosis/result.vue -->
 <template>
   <v-container class="fill-height" fluid>
     <v-row align="center" justify="center">
@@ -13,6 +12,14 @@
           <p class="text-body-1 grey--text mb-8">
             あなたは{{ result }}の絵柄に強く惹かれているようです！
           </p>
+
+          <v-img
+            v-if="thumbnailUrl"
+            :src="thumbnailUrl"
+            :alt="`${result}のイメージ画像`"
+            max-width="500"
+            class="mx-auto mb-8"
+          />
         </template>
 
         <!-- 同点結果 -->
@@ -24,6 +31,22 @@
           <p class="text-body-1 grey--text mb-8">
             複数の絵柄の魅力に惹かれている、個性的なセンスの持ち主です！
           </p>
+
+          <v-row justify="center" class="mb-8">
+            <v-col
+              v-for="style in tiedImages"
+              :key="style.name"
+              cols="6"
+              sm="5"
+            >
+              <v-img
+                v-if="style.thumbnail_url"
+                :src="style.thumbnail_url"
+                :alt="`${style.name}のイメージ画像`"
+              />
+              <p class="text-caption mt-1">{{ style.name }}</p>
+            </v-col>
+          </v-row>
         </template>
 
         <!-- ボタン -->
@@ -64,6 +87,12 @@ export default {
     },
     isTied() {
       return this.tiedStyles.length > 0
+    },
+    thumbnailUrl() {
+      return this.$store.state.quiz.thumbnailUrl
+    },
+    tiedImages() {
+      return this.$store.state.quiz.tiedImages
     }
   },
 

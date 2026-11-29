@@ -9,7 +9,11 @@ class Api::V1::UserAnswersController < ApplicationController
 
     render json: {
       art_style: result.art_style.name,
-      tied_styles: result.tied_styles
+      thumbnail_url: result.art_style.thumbnail_url,
+      tied_styles: result.tied_styles.map(&:name),
+      tied_style_images: result.tied_styles.map do |style|
+        { name: style.name, thumbnail_url: style.thumbnail_url }
+      end
     }, status: :ok
   end
 
