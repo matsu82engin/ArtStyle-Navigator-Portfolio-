@@ -3,14 +3,17 @@
     <v-row align="center" justify="center">
       <v-col cols="12" sm="8" md="6" class="text-center">
 
-        <!-- 通常結果 -->
+        <!-- 一つの絵柄が選ばれた時 -->
         <template v-if="!isTied">
-          <p class="text-h6 grey--text mb-2">あなたの好みの絵柄は...</p>
-          <h1 class="text-h3 font-weight-bold primary--text mb-4">
+          <p class="text-h6 grey--text text--darken-2 mb-2">診断の結果...</p>
+          <h1
+            class="text-h3 font-weight-black orange--text text--darken-2 mb-4"
+            style="text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.12);"
+          >
             {{ result }}
           </h1>
-          <p class="text-body-1 grey--text mb-8">
-            あなたは{{ result }}の絵柄に強く惹かれているようです！
+          <p class="text-body-1 grey--text text--darken-2 mb-8">
+            が、あなたの好きな絵柄だとわかりました！
           </p>
 
           <v-img
@@ -22,14 +25,15 @@
           />
         </template>
 
-        <!-- 同点結果 -->
+        <!-- 複数の絵柄が選ばれた場合(2つ以上) -->
         <template v-else>
-          <p class="text-h6 grey--text mb-2">あなたの好みの絵柄は...</p>
-          <h1 class="text-h4 font-weight-bold primary--text mb-4">
+          <p class="text-h6 grey--text text--darken-2 mb-2">診断の結果..</p>
+          <h1 class="text-h3 font-weight-black orange--text text--darken-2 mb-4"
+            style="text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.12);">
             {{ tiedStyles.join(' と ') }}
           </h1>
-          <p class="text-body-1 grey--text mb-8">
-            複数の絵柄の魅力に惹かれている、個性的なセンスの持ち主です！
+          <p class="text-body-1 grey--text text--darken-2 mb-8">
+            なんと！ 複数の絵柄を魅力に感じているようです。個性的なセンスの絵が描けそう！
           </p>
 
           <v-row justify="center" class="mb-8">
@@ -50,7 +54,7 @@
         </template>
 
         <!-- ボタン -->
-        <div class="d-flex justify-center gap-4">
+        <div class="d-flex justify-center">
           <v-btn
             outlined
             color="primary"
@@ -97,7 +101,7 @@ export default {
   },
 
   created() {
-    // 結果がない場合（直接URLアクセスなど）はトップに戻す
+    // 結果がない場合はトップに戻す(直接アクセスはさせない)
     if (!this.result) {
       this.$router.push('/diagnosis')
     }
