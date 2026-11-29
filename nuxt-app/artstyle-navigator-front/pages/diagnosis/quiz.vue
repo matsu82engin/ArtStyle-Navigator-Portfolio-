@@ -3,11 +3,11 @@
     <v-row align="center" justify="center">
       <v-col cols="12" sm="8" md="6">
 
-        <!-- currentQuestionがある時だけ表示 -->
+        <!-- currentQuestion がある時だけ表示 -->
         <template v-if="currentQuestion">
 
           <!-- プログレスバー -->
-          <div class="mb-6">
+          <div class="mb-8">
             <div class="d-flex justify-space-between mb-1">
               <span class="text-body-2 grey--text">
                 第 {{ progress.current }} 問 / 全 {{ progress.total }} 問
@@ -15,13 +15,13 @@
             </div>
             <v-progress-linear
               :value="progressPercent"
-              color="primary"
+              color="#00C853"
               rounded
               height="8"
             />
           </div>
 
-          <!-- 質問文 -->
+          <!-- 質問 -->
           <h2 class="text-h5 font-weight-bold mb-6">
             {{ currentQuestion.text }}
           </h2>
@@ -30,13 +30,15 @@
           <v-card
             v-for="choice in currentQuestion.choices"
             :key="choice.id"
-            class="mb-3 pa-1"
+            class="mb-2 pa-1"
             outlined
             hover
             @click="selectAnswer(choice.id)"
           >
             <v-card-text class="text-body-1">
-              <span class="font-weight-bold mr-2">{{ choice.label }}.</span>
+              <span class="font-weight-bold mr-2">
+                {{ choice.label }}.
+              </span>
               {{ choice.text }}
             </v-card-text>
           </v-card>
@@ -47,7 +49,7 @@
         <template v-else>
           <div class="text-center">
             <v-progress-circular indeterminate color="primary" />
-            <p class="mt-4 grey--text">診断中...</p>
+            <p class="mt-4 grey--text">診断中...少し待ってね</p>
           </div>
         </template>
 
