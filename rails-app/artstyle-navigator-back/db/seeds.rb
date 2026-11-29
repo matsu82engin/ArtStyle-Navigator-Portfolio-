@@ -30,20 +30,18 @@ ActiveRecord::Base.transaction do
   # ArtStyle 作成
   puts '--- 絵柄マスター作成 ---'
 
-  # rubocop:disable Style/WordArray
-  art_styles = [
-    'リアル系',
-    'デフォルメ系',
-    'ゆる系',
-    '萌え系',
-    '劇画系',
-    'レトロ系',
-    'その他'
+  art_style_data = [
+    { name: 'リアル系',     thumbnail_url: '/images/art_styles/real.jpg' },
+    { name: 'デフォルメ系', thumbnail_url: '/images/art_styles/deformed.jpg' },
+    { name: 'ゆる系',       thumbnail_url: '/images/art_styles/yuru.jpg' },
+    { name: '萌え系',       thumbnail_url: '/images/art_styles/moe.jpg' },
+    { name: '劇画系',       thumbnail_url: '/images/art_styles/gekiga.jpg' },
+    { name: 'レトロ系',     thumbnail_url: '/images/art_styles/retro.jpg' },
+    { name: 'その他',       thumbnail_url: '/images/art_styles/other.jpg' }
   ]
-  # rubocop:enable Style/WordArray
 
-  art_styles.each do |name|
-    ArtStyle.find_or_create_by!(name:)
+  art_style_data.each do |attrs|
+    ArtStyle.find_or_initialize_by(name: attrs[:name]).update!(attrs)
   end
 
   puts '絵柄マスター作成完了！'

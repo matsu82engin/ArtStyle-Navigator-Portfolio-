@@ -32,7 +32,7 @@ class UserAnswer < ApplicationRecord
     top_style_ids = scores.select { |_, score| score == max_score }.keys
 
     if top_style_ids.length > 1
-      tied_styles = ArtStyle.where(id: top_style_ids).pluck(:name)
+      tied_styles = ArtStyle.where(id: top_style_ids).to_a
       result_style = ArtStyle.find_by!(name: 'その他')
     else
       tied_styles = []
