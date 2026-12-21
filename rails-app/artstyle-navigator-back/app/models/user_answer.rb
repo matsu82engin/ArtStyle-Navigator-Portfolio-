@@ -8,7 +8,7 @@ class UserAnswer < ApplicationRecord
 
   def self.diagnose!(user:, choice_ids:)
     transaction do
-      user.user_answers.destroy_all
+      user.user_answers.reload.destroy_all
 
       choice_ids.each do |choice_id|
         create!(user:, choice_id:)
